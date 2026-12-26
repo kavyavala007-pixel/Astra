@@ -1,8 +1,8 @@
 # LIFELINE — Mumbai Crisis Supply Planner
 
-[![Watch Demo Video](../preview.png)](../LIFELINE_Demo.mp4)
+[![Watch Demo Video](../preview.png)](https://raw.githubusercontent.com/kavyavala007-pixel/Astra/main/LIFELINE_Demo.mp4)
 
-> **▶ [Watch the 2-Minute Live Demo (`../LIFELINE_Demo.mp4`)](../LIFELINE_Demo.mp4)**
+> **▶ [Play / Download the 2-Minute Live Demo (`4.3 MB`)](https://raw.githubusercontent.com/kavyavala007-pixel/Astra/main/LIFELINE_Demo.mp4)**
 
 Smart crisis resource allocator for **Mumbai monsoon floods** (BKC Relief Hub → Borivali, Thane, Andheri, Ghatkopar, Dadar, Colaba). Optimizes limited **medical, water, and power** across 3 trucks while automatically rerouting around moving flood zones.
 

@@ -1,8 +1,8 @@
 # Astra — LIFELINE (Mumbai Crisis Supply Planner)
 
-[![Watch Live Demo](preview.png)](LIFELINE_Demo.mp4)
+[![Watch Live Demo](preview.png)](https://raw.githubusercontent.com/kavyavala007-pixel/Astra/main/LIFELINE_Demo.mp4)
 
-> **▶ [Watch the 2-Minute Live Demo Video](LIFELINE_Demo.mp4)**
+> **▶ [Play / Download the 2-Minute Live Demo Video (`4.3 MB`)](https://raw.githubusercontent.com/kavyavala007-pixel/Astra/main/LIFELINE_Demo.mp4)**
 
 **LIFELINE** optimizes **medical, water, and power** deliveries across 6 Mumbai areas (**Borivali, Thane, Andheri, Ghatkopar, Dadar, Colaba**) from **BKC Relief Hub** using 3 capacity-limited vehicles and live rerouting around moving flood zones.
 
