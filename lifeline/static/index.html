@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifeline — Crisis Supply Planner</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Simple, Calm Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-dot"></span>
+        <div>
+          <div class="brand">Lifeline · Mumbai Relief</div>
+          <div class="brand-sub" id="header-meta">Hour 0 · Loading Mumbai scenario…</div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Views">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="areas">Areas</button>
+        <button class="tab" data-tab="logistics">Trucks &amp; Roads</button>
+        <button class="tab" data-tab="compare">Compare &amp; Try</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-step" class="btn btn-primary">Next Hour</button>
+        <button id="btn-auto" class="btn">Auto Play</button>
+        <button id="btn-export" class="btn">Save Report</button>
+        <button id="btn-reset" class="btn btn-quiet">Reset</button>
+      </div>
+    </header>
+
+    <!-- Single-line alert banner (only shown when something needs attention) -->
+    <div id="banner" class="banner hidden"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="view-overview" class="view">
+        <!-- 3 Simple Summary Tiles -->
+        <div class="stat-row" id="stat-row"></div>
+
+        <!-- Clean 2-Column Split: Big Map + Simple Dispatch Card -->
+        <div class="overview-grid">
+          <div class="card map-card">
+            <div class="card-head">
+              <div>
+                <h2>Mumbai Supply Map</h2>
+                <p class="muted">Maharashtra, India · Click any area circle to see why it got supplies.</p>
+              </div>
+              <div class="map-tools">
+                <button id="btn-threat" class="btn btn-sm">Add Danger</button>
+                <button id="btn-block-mode" class="btn btn-sm">Close a Road</button>
+                <button id="btn-breaking" class="btn btn-sm btn-warn">Find Weakest Road</button>
+              </div>
+            </div>
+
+            <div class="map-wrap">
+              <svg id="tactical-map" viewBox="0 0 880 470" preserveAspectRatio="xMidYMid meet" aria-label="Supply map"></svg>
+              <div id="map-hint" class="map-hint hidden">Click any road on the map to close or reopen it</div>
+            </div>
+
+            <div class="map-foot">
+              <div class="legend">
+                <span><i class="lg lg-open"></i>Open road</span>
+                <span><i class="lg lg-risk"></i>Risky road</span>
+                <span><i class="lg lg-closed"></i>Closed road</span>
+                <span><i class="lg lg-zone"></i>Danger zone</span>
+              </div>
+              <label class="goal-control">
+                <span>Priority:</span>
+                <span class="goal-end">Most people</span>
+                <input id="slider-fairness" type="range" min="0" max="1" step="0.05" value="0.35" />
+                <span class="goal-end">Equal share</span>
+                <strong id="fairness-val">Balanced</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head">
+                <h2>Active Trucks</h2>
+                <span class="muted" id="truck-summary">3 vehicles</span>
+              </div>
+              <div id="overview-trucks" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Recent Updates</h2>
+                <span class="muted">Plain log</span>
+              </div>
+              <div id="overview-log" class="log-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: AREAS (Full clean table — nothing cut off!) -->
+      <section id="view-areas" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Affected Areas (6)</h2>
+              <p class="muted">Every area's current stock, how soon it runs out, and what is on the way.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Status</th>
+                  <th>People</th>
+                  <th>Runs Out (Now → With Delivery)</th>
+                  <th>Medical</th>
+                  <th>Water</th>
+                  <th>Power</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="areas-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRUCKS & ROADS -->
+      <section id="view-logistics" class="view hidden">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Delivery Vehicles (3)</h2>
+                <p class="muted">Empty vehicles wait at the warehouse instead of driving out with nothing.</p>
+              </div>
+            </div>
+            <div id="logistics-trucks" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Roads &amp; Closures (12)</h2>
+                <p class="muted">Toggle any road here to see Lifeline automatically find a safer detour.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Road</th>
+                    <th>Connects</th>
+                    <th>Drive Time</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="roads-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COMPARE & TRY YOURSELF -->
+      <section id="view-compare" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Next 24 Hours: Smart Plan vs Splitting Equally</h2>
+              <p class="muted">Lower line is better — fewer missing supplies across all 6 areas.</p>
+            </div>
+            <div id="kpi-strip" class="kpi-row"></div>
+          </div>
+          <div class="chart-box">
+            <svg id="comparison-chart" viewBox="0 0 1120 200" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Try It Yourself</h2>
+              <p class="muted">Adjust the sliders below to decide who gets supplies, then compare your 24-hour result with Lifeline.</p>
+            </div>
+            <div class="map-tools">
+              <button id="btn-cmd-equal" class="btn btn-sm">Split Equally</button>
+              <button id="btn-cmd-clear" class="btn btn-sm">Clear All</button>
+              <button id="btn-cmd-eval" class="btn btn-sm btn-primary">Compare My Plan</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="cmd-budgets" class="budget-strip"></div>
+            <div id="cmd-grid" class="cmd-grid"></div>
+            <div id="cmd-result" class="cmd-result hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Simple "Why?" Explanation Drawer / Modal -->
+  <div id="why-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="why-modal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Why this area got this amount</p>
+          <h3 id="why-title">Area</h3>
+        </div>
+        <button class="btn btn-sm" data-close="why-modal">Close</button>
+      </div>
+      <div id="why-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

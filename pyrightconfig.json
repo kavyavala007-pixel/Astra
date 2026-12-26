@@ -1,0 +1,4 @@
+{
+  "extraPaths": ["lifeline"],
+  "pythonVersion": "3.12"
+}
